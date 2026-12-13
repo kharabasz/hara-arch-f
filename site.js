@@ -60,4 +60,16 @@
     document.fonts?.ready.then(queue);
     matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener?.("change", queue);
   }
+
+  document.querySelectorAll("video[data-autoplay]").forEach((v) => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.controls = true;
+      v.preload = "metadata";
+      return;
+    }
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => { v.controls = true; });
+      else v.pause();
+    }, { threshold: 0.25 }).observe(v);
+  });
 })();

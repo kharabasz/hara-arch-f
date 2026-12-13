@@ -192,3 +192,8 @@
 .split--px .split__half--r svg { margin-left: calc(var(--lw) * -1); }
 .split--px .split__beam { margin-top: var(--bt); height: var(--bh); }
 .hero__mark:has(.split--px.is-crisp) { transform: none; }
+
+.vid { margin: 0; }
+.vid__v { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 732; object-fit: cover; background: #000; }
+.vid figcaption { padding-top: 10px; font-size: 14px; }
+.vid__credit { opacity: .6; margin-left: .5em; }
