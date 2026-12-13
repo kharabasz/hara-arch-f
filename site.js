@@ -25,4 +25,39 @@
     });
     obs.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
   }
+
+  const split = document.querySelector("[data-crisp-wordmark]");
+  if (split) {
+    const mark = split.parentElement;
+    const hero = mark.parentElement;
+    let queued = false;
+    const fit = () => {
+      queued = false;
+      const dpr = window.devicePixelRatio || 1;
+      split.classList.remove("is-crisp");
+      ["--h", "--lw", "--rw", "--bt", "--bh", "width", "margin-left"].forEach((p) => split.style.removeProperty(p));
+      mark.style.removeProperty("top");
+      const n = Math.max(1, Math.round((split.getBoundingClientRect().height * dpr) / 8));
+      const px = (dev) => `${dev / dpr}px`;
+      split.style.setProperty("--h", px(8 * n));
+      split.style.setProperty("--lw", px(25 * n));
+      split.style.setProperty("--rw", px(23 * n));
+      split.style.setProperty("--bt", px(5 * n));
+      split.style.setProperty("--bh", px(n));
+      split.classList.add("is-crisp");
+      const heroBox = hero.getBoundingClientRect();
+      const markH = mark.getBoundingClientRect().height;
+      mark.style.top = px(Math.round(((heroBox.height - markH) / 2) * dpr));
+      const left = mark.getBoundingClientRect().left * dpr;
+      const shift = Math.ceil(left - 1e-6) - left;
+      split.style.marginLeft = px(shift);
+      split.style.width = px(Math.floor(mark.getBoundingClientRect().width * dpr - shift));
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(fit); } };
+    fit();
+    window.addEventListener("resize", queue);
+    window.addEventListener("load", queue);
+    document.fonts?.ready.then(queue);
+    matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener?.("change", queue);
+  }
 })();
