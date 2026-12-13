@@ -212,7 +212,7 @@
     let n = 0;
     slides[0].classList.add("is-current");
     const counter = show.querySelector("[data-slide-count]");
-    const label = show.querySelector("[data-slide-label]");
+    const label = show.querySelector("[data-slide-label]:not([data-slide])");
     const go = (k) => {
       slides[n].classList.remove("is-current");
       n = (k + slides.length) % slides.length;
